@@ -1,0 +1,55 @@
+{
+  "app": {
+    "signingConfigs": [
+      {
+        "name": "default",
+        "type": "HarmonyOS",
+        "material": {
+          "certpath": "/Users/ylan/.ohos/config/default_ylan_HMOS_App_F4EHe36TLBYZRM8teeJQpfif1iAmssdv77gdA0f8LOo=.cer",
+          "storePassword": "0000001AAAAFCB3EB339131CDF3AFF8F51FACC341B7CC2500A60A8BC0683AB8694DB3BCDCF8F6ED541C0",
+          "keyAlias": "debugKey",
+          "keyPassword": "0000001A4DAD372B4B4BF0A70F0B24A0E2CF6B9FB7D924E56904D128CFA0A776412E70D0DBE85C5B77FE",
+          "profile": "/Users/ylan/.ohos/config/default_ylan_HMOS_App_F4EHe36TLBYZRM8teeJQpfif1iAmssdv77gdA0f8LOo=.p7b",
+          "signAlg": "SHA256withECDSA",
+          "storeFile": "/Users/ylan/.ohos/config/default_ylan_HMOS_App_F4EHe36TLBYZRM8teeJQpfif1iAmssdv77gdA0f8LOo=.p12"
+        }
+      }
+    ],
+    "products": [
+      {
+        "name": "default",
+        "signingConfig": "default",
+        "compatibleSdkVersion": "5.0.1(13)",
+        "runtimeOS": "HarmonyOS",
+        "buildOption": {
+          "strictMode": {
+            "caseSensitiveCheck": true,
+            "useNormalizedOHMUrl": true
+          }
+        }
+      }
+    ],
+    "buildModeSet": [
+      {
+        "name": "debug",
+      },
+      {
+        "name": "release"
+      }
+    ]
+  },
+  "modules": [
+    {
+      "name": "entry",
+      "srcPath": "./entry",
+      "targets": [
+        {
+          "name": "default",
+          "applyToProducts": [
+            "default"
+          ]
+        }
+      ]
+    }
+  ]
+}
