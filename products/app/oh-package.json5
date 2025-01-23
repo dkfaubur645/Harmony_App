@@ -9,5 +9,7 @@
     "learning": "file:../../features/learning",
     "map": "file:../../features/map",
     "quickstart": "file:../../features/quickstart",
+    "utils": "file:../../commons/utils",
+    "uicomponents": "file:../../commons/uicomponents"
   }
 }

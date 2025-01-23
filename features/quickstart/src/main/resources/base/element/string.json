@@ -1,8 +1,16 @@
 {
   "string": [
     {
-      "name": "page_show",
-      "value": "page from package"
+      "name": "quick_start_title",
+      "value": "快速入门"
+    },
+    {
+      "name": "quick_start_enablement_title",
+      "value": "赋能套件"
+    },
+    {
+      "name": "quick_start_tutorial_title",
+      "value": "入门教程"
     }
   ]
 }

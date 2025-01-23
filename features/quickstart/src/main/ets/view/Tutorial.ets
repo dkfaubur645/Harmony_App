@@ -1,10 +1,12 @@
 import { CommonConstants as Const } from 'uicomponents/src/main/ets/constants/CommonConstants';
 import { bufferToString } from 'utils/src/main/ets/util/BufferUtil';
+import { NavConstants } from '../common/NavConstants';
 import { ArticleModel } from '../model/ArticleModel';
 
 @Preview
 @Component
 export struct Tutorial {
+  @Consume('QuickStartPagePathStack') quickStartPagePathStack: NavPathStack;
   @State tutorialList: Array<ArticleModel> = [];
 
   getTutorialDataFromJSON() {
@@ -20,7 +22,7 @@ export struct Tutorial {
 
   build() {
     Column() {
-      Text('入门教程')
+      Text($r('app.string.quick_start_tutorial_title'))
         .fontColor($r('sys.color.font'))
         .fontSize(16)
         .fontWeight(500)
@@ -33,6 +35,9 @@ export struct Tutorial {
         ForEach(this.tutorialList, (item: ArticleModel) => {
           ListItem() {
             TutorialItem({ tutorialItem: item })
+              .onClick(() => {
+                this.quickStartPagePathStack.pushPathByName(NavConstants.Nav_ArticleDetail, item)
+              })
           }
         }, (item: ArticleModel) => item.id)
       }

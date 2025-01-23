@@ -11,6 +11,18 @@
     {
       "name": "EntryAbility_label",
       "value": "$string:app_name"
+    },
+    {
+      "name": "str_tabs_item_quick_start",
+      "value": "快速入门"
+    },
+    {
+      "name": "str_tabs_item_learning",
+      "value": "课程学习"
+    },
+    {
+      "name": "str_tabs_item_map",
+      "value": "知识地图"
     }
   ]
 }

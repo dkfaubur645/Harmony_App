@@ -1,10 +1,12 @@
 import { CommonConstants as Const } from 'uicomponents/src/main/ets/constants/CommonConstants';
 import { bufferToString } from 'utils/src/main/ets/util/BufferUtil';
+import { NavConstants } from '../common/NavConstants';
 import { BannerModel } from '../model/BannerModel';
 
 @Preview
 @Component
 export struct Banner {
+  @Consume('QuickStartPagePathStack') quickStartPagePathStack: NavPathStack;
   @State bannerList: Array<BannerModel> = []
 
   getBannerDataFromJSON() {
@@ -26,6 +28,9 @@ export struct Banner {
           .objectFit(ImageFit.Contain)
           .width(Const.FULL_SIZE)
           .padding({ top: 10, left: 16, right: 16 })
+          .onClick(() => {
+            this.quickStartPagePathStack.pushPathByName(NavConstants.Nav_BannerDetail, item);
+          })
       }, (item: BannerModel, index: number) => item.id)
     }
     .autoPlay(true)

@@ -1,10 +1,12 @@
 import { CommonConstants as Const } from 'uicomponents/src/main/ets/constants/CommonConstants';
 import { bufferToString } from 'utils/src/main/ets/util/BufferUtil';
+import { NavConstants } from '../common/NavConstants';
 import { ArticleModel } from '../model/ArticleModel';
 
 @Preview
 @Component
 export struct Enablement {
+  @Consume('QuickStartPagePathStack') quickStartPagePathStack: NavPathStack;
   @State enablementList: Array<ArticleModel> = [];
 
   getEnablementDataFromJSON() {
@@ -20,7 +22,7 @@ export struct Enablement {
 
   build() {
     Column() {
-      Text('赋能套件')
+      Text($r('app.string.quick_start_enablement_title'))
         .fontColor($r('sys.color.font'))
         .fontSize(16)
         .fontWeight(500)
@@ -33,6 +35,9 @@ export struct Enablement {
         ForEach(this.enablementList, (item: ArticleModel, index: number) => {
           GridItem() {
             EnablementItem({ enablementItem: item })
+              .onClick(() => {
+                this.quickStartPagePathStack.pushPathByName(NavConstants.Nav_ArticleDetail, item)
+              })
           }
         }, (item: ArticleModel) => item.id)
       }
