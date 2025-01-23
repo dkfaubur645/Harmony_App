@@ -1,3 +1,5 @@
+import { promptAction } from '@kit.ArkUI';
+import app from '@system.app';
 import { CourseLearning } from 'learning';
 import { KnowledgeMap } from 'map';
 import { QuickStartPage } from 'quickstart';
@@ -71,5 +73,30 @@ struct Index {
     .vertical(false)
     .divider({ strokeWidth: 1, color: $r('app.color.tabs_divider_color') })
     .backgroundColor($r('app.color.project_background_color'))
+  }
+
+  private lastExitTime: number = -1;
+  private exitGapTime: number = 2000
+
+  onBackPress() {
+    if (-1 == this.lastExitTime) {
+      this.lastExitTime = new Date().getTime();
+      promptAction.showToast({
+        message: $r('app.string.toast_exit_app')
+      })
+      return true;
+    } else {
+      let currentTime = new Date().getTime();
+      if (currentTime - this.lastExitTime > this.exitGapTime) {
+        promptAction.showToast({
+          message: $r('app.string.toast_exit_app')
+        })
+        this.lastExitTime = currentTime;
+        return true;
+      } else {
+        app.terminate();
+      }
+    }
+    return false;
   }
 }

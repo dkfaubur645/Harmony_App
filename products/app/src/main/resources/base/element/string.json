@@ -13,6 +13,10 @@
       "value": "$string:app_name"
     },
     {
+      "name": "toast_exit_app",
+      "value": "再按一次退出应用"
+    },
+    {
       "name": "str_tabs_item_quick_start",
       "value": "快速入门"
     },
