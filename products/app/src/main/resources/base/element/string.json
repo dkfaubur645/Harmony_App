@@ -13,6 +13,10 @@
       "value": "$string:app_name"
     },
     {
+      "name": "distributed_data_sync",
+      "value": "允许不同设备间的数据互换"
+    },
+    {
       "name": "toast_exit_app",
       "value": "再按一次退出应用"
     },
