@@ -1,6 +1,8 @@
 import { AbilityConstant, ConfigurationConstant, UIAbility, Want } from '@kit.AbilityKit';
-import { hilog } from '@kit.PerformanceAnalysisKit';
 import { window } from '@kit.ArkUI';
+import { BusinessError } from '@kit.BasicServicesKit';
+import { hilog } from '@kit.PerformanceAnalysisKit';
+import { AppConstants } from '../common/AppConstants';
 
 export default class EntryAbility extends UIAbility {
   onCreate(want: Want, launchParam: AbilityConstant.LaunchParam): void {
@@ -22,6 +24,44 @@ export default class EntryAbility extends UIAbility {
         return;
       }
       hilog.info(0x0000, 'testTag', 'Succeeded in loading the content.');
+
+      // 获取应用主窗口
+      let windowClass: window.Window = windowStage.getMainWindowSync();
+
+      // 设置窗口全屏
+      let isLayoutFullScreen = true;
+      windowClass.setWindowLayoutFullScreen(isLayoutFullScreen)
+        .then(() => {
+          console.info('Succeeded in setting the window layout to full-screen mode.');
+        }).catch((err: BusinessError) => {
+        console.error('Failed to set the window layout to full-screen mode. Cause:' + JSON.stringify(err));
+      });
+
+      // 获取布局避让遮挡的区域
+      AppStorage.setOrCreate(AppConstants.HEIGHT_SYSTEM, windowClass.getWindowAvoidArea(window.AvoidAreaType.TYPE_SYSTEM).topRect.height);
+      AppStorage.setOrCreate(AppConstants.HEIGHT_NAVIGATION, windowClass.getWindowAvoidArea(window.AvoidAreaType.TYPE_NAVIGATION_INDICATOR).bottomRect.height);
+
+      // 注册监听函数，动态获取避让区域数据
+      windowClass.on('avoidAreaChange', (data) => {
+        if (data.type === window.AvoidAreaType.TYPE_SYSTEM) {
+          AppStorage.setOrCreate(AppConstants.HEIGHT_SYSTEM, data.area.topRect.height);
+        } else if (data.type == window.AvoidAreaType.TYPE_NAVIGATION_INDICATOR) {
+          AppStorage.setOrCreate(AppConstants.HEIGHT_NAVIGATION, data.area.bottomRect.height);
+        }
+      });
+
+      // // 设置状态栏隐藏
+      // windowClass.setSpecificSystemBarEnabled('status', false).then(() => {
+      //   console.info('Succeeded in setting the status bar to be invisible.');
+      // }).catch((err: BusinessError) => {
+      //   console.error(`Failed to set the status bar to be invisible. Code is ${err.code}, message is ${err.message}`);
+      // });
+      // // 设置导航条隐藏
+      // windowClass.setSpecificSystemBarEnabled('navigationIndicator', false).then(() => {
+      //   console.info('Succeeded in setting the navigation indicator to be invisible.');
+      // }).catch((err: BusinessError) => {
+      //   console.error(`Failed to set the navigation indicator to be invisible. Code is ${err.code}, message is ${err.message}`);
+      // });
     });
   }
 

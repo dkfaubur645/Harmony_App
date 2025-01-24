@@ -4,10 +4,13 @@ import { CourseLearning } from 'learning';
 import { KnowledgeMap } from 'map';
 import { QuickStartPage } from 'quickstart';
 import { CommonConstants as Const } from 'uicomponents/src/main/ets/constants/CommonConstants';
+import { AppConstants } from '../common/AppConstants';
 
 @Entry
 @Component
 struct Index {
+  @StorageProp(AppConstants.HEIGHT_SYSTEM) systemHeight: number = 0;
+  @StorageProp(AppConstants.HEIGHT_NAVIGATION) navigationHeight: number = 0;
   @State private currentIndex: number = 0
   private tabsController: TabsController = new TabsController();
 
@@ -73,6 +76,7 @@ struct Index {
     .vertical(false)
     .divider({ strokeWidth: 1, color: $r('app.color.tabs_divider_color') })
     .backgroundColor($r('app.color.project_background_color'))
+    .padding({ top: px2vp(this.systemHeight), bottom: px2vp(this.navigationHeight) })
   }
 
   private lastExitTime: number = -1;
