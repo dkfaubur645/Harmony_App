@@ -1,4 +1,5 @@
-import { CommonConstants as Const, NavConstants } from 'common';
+import { emitter } from '@kit.BasicServicesKit';
+import { CommonConstants as Const, NavConstants, Speaker } from 'common';
 import { ArticleModel } from '../model/ArticleModel';
 import { WebComponent } from '../view/WebComponent';
 
@@ -7,9 +8,18 @@ import { WebComponent } from '../view/WebComponent';
 export struct ArticleDetailPage {
   @Consume('QuickStartPagePathStack') quickStartPagePathStack: NavPathStack;
   @State articleDetail: ArticleModel | null = null;
+  @State isClicked: boolean = false;
+  private speaker: Speaker = new Speaker();
 
   aboutToAppear(): void {
     this.articleDetail = this.quickStartPagePathStack.getParamByName(NavConstants.Nav_ArticleDetail)[0] as ArticleModel;
+    emitter.on("eventId", () => {
+      this.isClicked = false;
+    });
+  }
+
+  aboutToDisappear(): void {
+    this.speaker?.shutdownEngine();
   }
 
   @Builder
@@ -43,12 +53,25 @@ export struct ArticleDetailPage {
             .maxLines(1)
             .margin({ left: 'auto', right: 'auto' })
             .flexGrow(1)
+
+          Image(this.isClicked ? $r('app.media.ic_AI_read_on') : $r('app.media.ic_AI_read_normal'))
+            .width(40)
+            .height(40)
+            .onClick(() => {
+              this.isClicked = !this.isClicked;
+
+              if (this.isClicked === true) {
+                this.speaker.startSpeak(this.articleDetail!.brief)
+              } else {
+                this.speaker.stopSpeak();
+              }
+            })
         }
         .justifyContent(FlexAlign.Start)
         .alignItems(VerticalAlign.Center)
         .width(Const.FULL_SIZE)
         .height(56)
-        .padding({ left: 16, right: 0 })
+        .padding({ left: 16, right: 16 })
 
         WebComponent({ articleDetail: this.articleDetail })
       }

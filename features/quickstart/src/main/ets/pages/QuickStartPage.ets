@@ -3,7 +3,7 @@ import { ArticleModel } from '../model/ArticleModel';
 import { BannerModel } from '../model/BannerModel';
 import { Banner } from '../view/Banner';
 import { Enablement } from '../view/Enablement';
-import { titleBuilder } from '../view/Title';
+import { Header } from '../view/Header';
 import { Tutorial } from '../view/Tutorial';
 import { ArticleDetailPage } from './ArticleDetailPage';
 import { BannerDetailPage } from './BannerDetailPage';
@@ -24,7 +24,7 @@ export struct QuickStartPage {
   build() {
     Navigation(this.quickStartPagePathStack) {
       Column() {
-        titleBuilder($r('app.string.quick_start_title'))
+        Header()
         Scroll() {
           Column() {
             Banner()

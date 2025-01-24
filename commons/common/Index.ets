@@ -7,3 +7,5 @@ export { AppConstants } from './src/main/ets/common/AppConstants';
 export { CommonConstants } from './src/main/ets/common/CommonConstants';
 
 export { NavConstants } from './src/main/ets/common/NavConstants';
+
+export { Speaker } from './src/main/ets/util/Speaker';
