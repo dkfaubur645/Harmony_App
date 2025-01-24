@@ -1,4 +1,4 @@
-import { CommonConstants as Const } from 'uicomponents/src/main/ets/constants/CommonConstants';
+import { CommonConstants as Const } from 'common';
 
 @Builder
 export function titleBuilder(title: Resource) {

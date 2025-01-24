@@ -1,5 +1,4 @@
-import { CommonConstants as Const } from 'uicomponents/src/main/ets/constants/CommonConstants';
-import { NavConstants } from '../common/NavConstants';
+import { CommonConstants as Const, NavConstants } from 'common';
 import { NavBarItemModel } from '../model/NavBarItemModel';
 
 @Preview

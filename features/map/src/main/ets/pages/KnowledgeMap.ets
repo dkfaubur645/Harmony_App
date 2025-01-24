@@ -1,6 +1,4 @@
-import { CommonConstants as Const } from 'uicomponents/src/main/ets/constants/CommonConstants';
-import { bufferToString } from 'utils/src/main/ets/util/BufferUtil';
-import { NavConstants } from '../common/NavConstants';
+import { bufferToString, CommonConstants as Const, NavConstants } from 'common';
 import { Section } from '../model/KnowledgeMapContentModel';
 import { NavBarItemModel } from '../model/NavBarItemModel';
 import { KnowledgeMapContent } from '../view/KnowledgeMapContent';
@@ -81,7 +79,7 @@ export struct KnowledgeMap {
       .edgeEffect(EdgeEffect.Spring)
     }
     .hideTitleBar(true)
-    .mode(NavigationMode.Stack)
+    .mode(NavigationMode.Auto)
     .navDestination(this.PageMap)
   }
 }

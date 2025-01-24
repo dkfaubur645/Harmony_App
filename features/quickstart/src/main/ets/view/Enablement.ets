@@ -1,12 +1,11 @@
-import { CommonConstants as Const } from 'uicomponents/src/main/ets/constants/CommonConstants';
-import { bufferToString } from 'utils/src/main/ets/util/BufferUtil';
-import { NavConstants } from '../common/NavConstants';
+import { BreakpointType, BreakpointTypeEnum, bufferToString, CommonConstants as Const, NavConstants } from 'common';
 import { ArticleModel } from '../model/ArticleModel';
 
 @Preview
 @Component
 export struct Enablement {
   @Consume('QuickStartPagePathStack') quickStartPagePathStack: NavPathStack;
+  @StorageProp('currentBreakpoint') currentBreakpoint: string = BreakpointTypeEnum.MD;
   @State enablementList: Array<ArticleModel> = [];
 
   getEnablementDataFromJSON() {
@@ -38,12 +37,13 @@ export struct Enablement {
               .onClick(() => {
                 this.quickStartPagePathStack.pushPathByName(NavConstants.Nav_ArticleDetail, item)
               })
+              .width(new BreakpointType<Length>({ sm: 160, md: 164, lg: 180 }).getValue(this.currentBreakpoint))
           }
         }, (item: ArticleModel) => item.id)
       }
       .rowsTemplate('1rf')
-      .columnsGap(8)
       .scrollBar(BarState.Off)
+      .columnsGap(new BreakpointType<Length>({ sm: 8, md: 12, lg: 16 }).getValue(this.currentBreakpoint))
       .height(169)
       .padding({ top: 2, left: 16, right: 16 })
     }

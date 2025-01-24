@@ -1,5 +1,5 @@
 import { webview } from '@kit.ArkWeb';
-import { CommonConstants as Const } from 'uicomponents/src/main/ets/constants/CommonConstants';
+import { CommonConstants as Const } from 'common';
 import { ArticleModel } from '../model/ArticleModel';
 
 @Component

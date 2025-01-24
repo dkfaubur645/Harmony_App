@@ -1,18 +1,27 @@
 import { promptAction } from '@kit.ArkUI';
 import app from '@system.app';
+import { AppConstants, BreakpointSystem, BreakpointTypeEnum, CommonConstants as Const } from 'common';
 import { CourseLearning } from 'learning';
 import { KnowledgeMap } from 'map';
 import { QuickStartPage } from 'quickstart';
-import { CommonConstants as Const } from 'uicomponents/src/main/ets/constants/CommonConstants';
-import { AppConstants } from '../common/AppConstants';
 
 @Entry
 @Component
 struct Index {
+  private breakpointSystem: BreakpointSystem = new BreakpointSystem();
   @StorageProp(AppConstants.HEIGHT_SYSTEM) systemHeight: number = 0;
   @StorageProp(AppConstants.HEIGHT_NAVIGATION) navigationHeight: number = 0;
+  @StorageProp(AppConstants.CurrentBreakpoint) currentBreakpoint: string = BreakpointTypeEnum.MD;
   @State private currentIndex: number = 0
   private tabsController: TabsController = new TabsController();
+
+  aboutToAppear() {
+    this.breakpointSystem.register();
+  }
+
+  aboutToDisappear() {
+    this.breakpointSystem.unregister();
+  }
 
   @Builder
   tabBarBuilder(title: Resource, targetIndex: number, selectedIcon: Resource, unselectIcon: Resource) {
@@ -41,7 +50,10 @@ struct Index {
   }
 
   build() {
-    Tabs({ barPosition: BarPosition.End, controller: this.tabsController }) {
+    Tabs({
+      barPosition: this.currentBreakpoint === BreakpointTypeEnum.LG ? BarPosition.Start : BarPosition.End,
+      controller: this.tabsController
+    }) {
       TabContent() {
         QuickStartPage()
       }
@@ -73,7 +85,7 @@ struct Index {
       )
     }
     .scrollable(false)
-    .vertical(false)
+    .vertical(this.currentBreakpoint === BreakpointTypeEnum.LG ? true : false)
     .divider({ strokeWidth: 1, color: $r('app.color.tabs_divider_color') })
     .backgroundColor($r('app.color.project_background_color'))
     .padding({ top: px2vp(this.systemHeight), bottom: px2vp(this.navigationHeight) })

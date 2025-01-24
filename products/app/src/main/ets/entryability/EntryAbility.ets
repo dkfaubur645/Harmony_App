@@ -2,7 +2,7 @@ import { AbilityConstant, ConfigurationConstant, UIAbility, Want } from '@kit.Ab
 import { window } from '@kit.ArkUI';
 import { BusinessError } from '@kit.BasicServicesKit';
 import { hilog } from '@kit.PerformanceAnalysisKit';
-import { AppConstants } from '../common/AppConstants';
+import { AppConstants } from 'common';
 
 export default class EntryAbility extends UIAbility {
   onCreate(want: Want, launchParam: AbilityConstant.LaunchParam): void {
@@ -38,8 +38,10 @@ export default class EntryAbility extends UIAbility {
       });
 
       // 获取布局避让遮挡的区域
-      AppStorage.setOrCreate(AppConstants.HEIGHT_SYSTEM, windowClass.getWindowAvoidArea(window.AvoidAreaType.TYPE_SYSTEM).topRect.height);
-      AppStorage.setOrCreate(AppConstants.HEIGHT_NAVIGATION, windowClass.getWindowAvoidArea(window.AvoidAreaType.TYPE_NAVIGATION_INDICATOR).bottomRect.height);
+      AppStorage.setOrCreate(AppConstants.HEIGHT_SYSTEM,
+        windowClass.getWindowAvoidArea(window.AvoidAreaType.TYPE_SYSTEM).topRect.height);
+      AppStorage.setOrCreate(AppConstants.HEIGHT_NAVIGATION,
+        windowClass.getWindowAvoidArea(window.AvoidAreaType.TYPE_NAVIGATION_INDICATOR).bottomRect.height);
 
       // 注册监听函数，动态获取避让区域数据
       windowClass.on('avoidAreaChange', (data) => {

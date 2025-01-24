@@ -64,8 +64,8 @@
       "srcPath": "./features/learning",
     },
     {
-      "name": "utils",
-      "srcPath": "./commons/utils",
+      "name": "common",
+      "srcPath": "./commons/common"
     },
     {
       "name": "uicomponents",

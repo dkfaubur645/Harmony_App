@@ -1,12 +1,11 @@
-import { CommonConstants as Const } from 'uicomponents/src/main/ets/constants/CommonConstants';
-import { bufferToString } from 'utils/src/main/ets/util/BufferUtil';
-import { NavConstants } from '../common/NavConstants';
+import { BreakpointType, BreakpointTypeEnum, bufferToString, CommonConstants as Const, NavConstants } from 'common';
 import { BannerModel } from '../model/BannerModel';
 
 @Preview
 @Component
 export struct Banner {
   @Consume('QuickStartPagePathStack') quickStartPagePathStack: NavPathStack;
+  @StorageProp('currentBreakpoint') currentBreakpoint: string = BreakpointTypeEnum.MD;
   @State bannerList: Array<BannerModel> = []
 
   getBannerDataFromJSON() {
@@ -35,9 +34,14 @@ export struct Banner {
     }
     .autoPlay(true)
     .loop(true)
-    .indicator(new DotIndicator()
-      .color($r('app.color.banner_indicator_color'))
-      .selectedColor($r('app.color.banner_indicator_select_color'))
+    .displayCount(new BreakpointType({ sm: 1, md: 2, lg: 2 }).getValue(this.currentBreakpoint))
+    .indicator(
+      this.currentBreakpoint === BreakpointTypeEnum.SM
+        ? Indicator.dot()
+        .color($r('app.color.banner_indicator_color'))
+        .selectedColor($r('app.color.banner_indicator_select_color')) : false
     )
+    .displayMode(SwiperDisplayMode.STRETCH)
+    .nextMargin(new BreakpointType<Length>({ sm: 0, md: 12, lg: 266 }).getValue(this.currentBreakpoint))
   }
 }

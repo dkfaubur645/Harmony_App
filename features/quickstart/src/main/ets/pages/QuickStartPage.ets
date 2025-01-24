@@ -1,6 +1,4 @@
-import { CommonConstants as Const } from 'uicomponents/src/main/ets/constants/CommonConstants';
-
-import { NavConstants } from '../common/NavConstants';
+import { CommonConstants as Const, NavConstants } from 'common';
 import { ArticleModel } from '../model/ArticleModel';
 import { BannerModel } from '../model/BannerModel';
 import { Banner } from '../view/Banner';

@@ -1,12 +1,11 @@
-import { CommonConstants as Const } from 'uicomponents/src/main/ets/constants/CommonConstants';
-import { bufferToString } from 'utils/src/main/ets/util/BufferUtil';
-import { NavConstants } from '../common/NavConstants';
+import { BreakpointType, BreakpointTypeEnum, bufferToString, CommonConstants as Const, NavConstants } from 'common';
 import { ArticleModel } from '../model/ArticleModel';
 
 @Preview
 @Component
 export struct Tutorial {
   @Consume('QuickStartPagePathStack') quickStartPagePathStack: NavPathStack;
+  @StorageProp('currentBreakpoint') currentBreakpoint: string = BreakpointTypeEnum.MD;
   @State tutorialList: Array<ArticleModel> = [];
 
   getTutorialDataFromJSON() {
@@ -43,6 +42,10 @@ export struct Tutorial {
       }
       .scrollBar(BarState.Off)
       .padding({ left: 16, right: 16 })
+      .lanes(
+        new BreakpointType<number>({ sm: 1, md: 2, lg: 3 }).getValue(this.currentBreakpoint),
+        new BreakpointType<number>({ sm: 0, md: 12, lg: 16 }).getValue(this.currentBreakpoint)
+      )
     }
     .margin({ top: 18 })
     .alignItems(HorizontalAlign.Start)
