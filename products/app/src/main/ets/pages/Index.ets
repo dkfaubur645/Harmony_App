@@ -91,6 +91,11 @@ struct Index {
     .padding({ top: px2vp(this.systemHeight), bottom: px2vp(this.navigationHeight) })
   }
 
+  pageTransition() {
+    PageTransitionEnter({ type: RouteType.None, duration: 0 })
+    PageTransitionExit({ type: RouteType.None, duration: 0 })
+  }
+
   private lastExitTime: number = -1;
   private exitGapTime: number = 2000
 

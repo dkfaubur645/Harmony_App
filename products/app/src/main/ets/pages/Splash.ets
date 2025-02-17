@@ -41,4 +41,9 @@ export struct Splash {
     .height(Const.FULL_SIZE)
     .backgroundColor($r('app.color.project_background_color'))
   }
+
+  pageTransition() {
+    PageTransitionEnter({ type: RouteType.None, duration: 0 })
+    PageTransitionExit({ type: RouteType.None, duration: 0 })
+  }
 }
